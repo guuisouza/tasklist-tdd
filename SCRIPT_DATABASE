@@ -1,0 +1,16 @@
+-- 1. Criação do Schema
+CREATE SCHEMA IF NOT EXISTS tarefas;
+
+-- 2. Criação do Type (ENUM) para o Status
+CREATE TYPE tarefas.status_task AS ENUM ('pendente', 'concluida');
+
+-- 3. Criação da Tabela tasks
+CREATE TABLE tasks (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(75) NOT NULL,
+    description TEXT NOT NULL,
+    status tarefas.status_task NOT NULL DEFAULT 'pendente',
+    details TEXT NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT now(),
+    updated_at TIMESTAMP WITH TIME ZONE
+);

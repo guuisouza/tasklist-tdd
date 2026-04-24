@@ -4,7 +4,7 @@ import com.guilhermedilio.tasklist.dto.CreateTaskResponseDTO;
 import com.guilhermedilio.tasklist.dto.DefaultTaskResponseDTO;
 import com.guilhermedilio.tasklist.dto.TaskRequestDTO;
 import com.guilhermedilio.tasklist.dto.UpdateTaskRequestDTO;
-import com.guilhermedilio.tasklist.service.imp.TaskServiceImp;
+import com.guilhermedilio.tasklist.service.TaskService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -17,7 +17,7 @@ import java.util.List;
 @RequestMapping("/tasks")
 @RequiredArgsConstructor
 public class TaskController {
-  private final TaskServiceImp taskService;
+  private final TaskService taskService;
 
   @PostMapping
   public ResponseEntity<CreateTaskResponseDTO> create(@RequestBody @Valid TaskRequestDTO data) {
